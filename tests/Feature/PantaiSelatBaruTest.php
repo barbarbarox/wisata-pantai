@@ -206,5 +206,51 @@ class PantaiSelatBaruTest extends TestCase
             '/seed-media/hero-panoramic-coastline.webp',
         ]);
     }
+
+    public function test_all_public_and_admin_pages_render_responsive_structures(): void
+    {
+        $publicResponse = $this->get('/');
+        $publicResponse->assertStatus(200)
+            ->assertSee('coastal-container', false)
+            ->assertSee('data-mobile-menu-panel', false)
+            ->assertSee('overflow-x-clip', false);
+
+        $this->actingAs($this->admin, 'admin');
+
+        $tableIndexRoutes = [
+            '/admin/destinations',
+            '/admin/activities',
+            '/admin/umkm',
+            '/admin/contacts',
+            '/admin/social-links',
+        ];
+
+        foreach ($tableIndexRoutes as $uri) {
+            $this->get($uri)
+                ->assertStatus(200)
+                ->assertSee('md:hidden', false)
+                ->assertSee('hidden overflow-x-auto', false);
+        }
+
+        $otherAdminRoutes = [
+            '/admin',
+            '/admin/settings',
+            '/admin/heroes',
+            '/admin/heroes/create',
+            '/admin/destinations/create',
+            '/admin/activities/create',
+            '/admin/umkm/create',
+            '/admin/galleries',
+            '/admin/galleries/create',
+            '/admin/contacts/create',
+            '/admin/social-links/create',
+            '/admin/media',
+            '/admin/profile',
+        ];
+
+        foreach ($otherAdminRoutes as $uri) {
+            $this->get($uri)->assertStatus(200);
+        }
+    }
 }
 

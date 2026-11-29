@@ -20,7 +20,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="relative min-h-screen bg-warm-white text-charcoal dark:bg-[#10171a] dark:text-[#f0ece3] selection:bg-turquoise/20 selection:text-ocean dark:selection:text-turquoise-bright">
+<body class="relative min-h-screen overflow-x-clip bg-warm-white text-charcoal dark:bg-[#10171a] dark:text-[#f0ece3] selection:bg-turquoise/20 selection:text-ocean dark:selection:text-turquoise-bright">
     @if(!empty($settings['website_background_image']))
         <div
             class="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center opacity-[0.06] dark:opacity-[0.07]"
@@ -32,4 +32,3 @@
     @yield('content')
 </body>
 </html>
-

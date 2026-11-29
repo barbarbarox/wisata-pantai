@@ -21,7 +21,7 @@ services:
     container_name: pantai_selat_baru_nginx
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-8000}:80"
+      - "${APP_PORT:-8081}:80"
     volumes:
       - web_public:/var/www/html/public:ro
       - storage_public:/var/www/html/storage/app/public:ro
